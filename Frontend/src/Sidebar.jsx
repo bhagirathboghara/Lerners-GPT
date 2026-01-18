@@ -1,0 +1,29 @@
+import "./Sidebar.css"
+
+function Sidebar() {
+    return (
+        <section className="sidebar"> 
+            {/* New Chat button */}
+            <button className="new-chat-button">
+                <img src= "src/assets/LOGO.svg" alt="logo" className="logo" />
+                <span><i className="fa-solid fa-pen-to-square"></i></span>
+            </button>
+
+            {/* History */}
+
+            <ul className="history">
+                <li>history1</li>
+                <li>history2</li>
+                <li>history3</li>
+            </ul>
+
+            {/* Sign */}
+            <div className="sign">
+                <p>Sign in to your account</p>
+            </div>
+
+        </section>
+    )
+}
+
+export default Sidebar

@@ -1,0 +1,174 @@
+.chats {
+    margin: 0 auto;  /* Center the container */
+    overflow-y: auto;  /* Only shows when needed */
+    overflow-x: hidden;  /* Prevent horizontal scrollbar */
+    padding: 2rem 1rem;  /* Reduced padding */
+    flex: 1;
+    width: 100%;
+    max-width: 700px;  /* Match input box width */
+    /* For Firefox */
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+}
+
+/* ChatGPT-style scrollbar - Thin and subtle */
+.chats::-webkit-scrollbar {
+    width: 8px;  /* Thin scrollbar like ChatGPT */
+}
+
+.chats::-webkit-scrollbar-track {
+    background: transparent;  /* Transparent track */
+}
+
+.chats::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2);  /* Subtle gray thumb */
+    border-radius: 4px;
+    transition: background 0.2s ease;
+}
+
+.chats::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.3);  /* Slightly more visible on hover */
+}
+
+.userDive {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 1.5rem;
+}
+
+.gptDiv {
+    text-align: left;
+    font-size: 0.9rem;  /* Fixed: comma to period */
+    margin-bottom: 1.5rem;
+}
+
+.userMessage {
+    background-color: #323232;
+    padding: 12px 16px;
+    border-radius: 14px;
+    max-width: 100%;  /* Constrain to container */
+    width: fit-content;
+    margin-left: auto;  /* Push to right */
+    color: #ececec;
+}
+
+.gptMessage {
+    color: #ececec;
+    line-height: 1.75;
+    padding: 16px 20px;
+    max-width: 100%;
+    word-wrap: break-word;
+    background-color: rgba(32, 33, 35, 0.6);
+    border-radius: 8px;
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+/* Markdown styling */
+.gptMessage .markdown-p {
+    margin: 0.75em 0;
+    color: #ececec;
+}
+
+.gptMessage .markdown-p:first-child {
+    margin-top: 0;
+}
+
+.gptMessage .markdown-p:last-child {
+    margin-bottom: 0;
+}
+
+.gptMessage .markdown-h1,
+.gptMessage .markdown-h2,
+.gptMessage .markdown-h3 {
+    color: #ececec;
+    margin-top: 1.5em;
+    margin-bottom: 0.75em;
+    font-weight: 600;
+}
+
+.gptMessage .markdown-h1 {
+    font-size: 1.5em;
+}
+
+.gptMessage .markdown-h2 {
+    font-size: 1.3em;
+}
+
+.gptMessage .markdown-h3 {
+    font-size: 1.1em;
+}
+
+.gptMessage .markdown-ul,
+.gptMessage .markdown-ol {
+    margin: 0.75em 0;
+    padding-left: 1.5em;
+    color: #ececec;
+}
+
+.gptMessage .markdown-li {
+    margin: 0.5em 0;
+    color: #ececec;
+}
+
+.gptMessage .markdown-blockquote {
+    border-left: 3px solid rgba(255, 255, 255, 0.3);
+    padding-left: 1em;
+    margin: 1em 0;
+    color: #d1d5db;
+    font-style: italic;
+}
+
+.gptMessage .markdown-link {
+    color: #60a5fa;
+    text-decoration: underline;
+    text-decoration-color: rgba(96, 165, 250, 0.5);
+    transition: text-decoration-color 0.2s;
+}
+
+.gptMessage .markdown-link:hover {
+    text-decoration-color: #60a5fa;
+}
+
+/* Code block styling */
+.gptMessage .code-block {
+    border-radius: 6px;
+    margin: 1em 0;
+    padding: 1em !important;
+    background-color: rgba(0, 0, 0, 0.4) !important;
+    overflow-x: auto;
+}
+
+.gptMessage .inline-code {
+    background-color: rgba(0, 0, 0, 0.3);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-family: 'Courier New', 'Consolas', 'Monaco', monospace;
+    font-size: 0.9em;
+    color: #fbbf24;
+}
+
+/* Typing effect styling */
+.gptMessage .typing-text {
+    white-space: pre-wrap;
+    word-wrap: break-word;
+}
+
+.gptMessage .typing-cursor {
+    display: inline-block;
+    width: 2px;
+    height: 1.2em;
+    background-color: #ececec;
+    margin-left: 2px;
+    animation: blink 1s infinite;
+    vertical-align: baseline;
+}
+
+@keyframes blink {
+    0%, 50% {
+        opacity: 1;
+    }
+    51%, 100% {
+        opacity: 0;
+    }
+}
