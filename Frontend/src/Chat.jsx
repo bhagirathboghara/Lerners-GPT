@@ -7,12 +7,24 @@ import { vscDarkPlus } from 'react-syntax-highlighter/dist/esm/styles/prism'
 import TypewriterText from './TypewriterText.jsx'
 
 function Chat() {
-    const {newChat, previousChats} = useContext(MyContext);
+    const {newChat, previousChats, reply} = useContext(MyContext);
     const [typingMessages, setTypingMessages] = useState({});
     const previousChatsRef = useRef(previousChats);
 
     // Track which messages are still typing - only new assistant messages
     useEffect(() => {
+        // When loading old chats (reply is null), mark all existing messages as completed
+        if(reply === null && previousChats && previousChats.length > 0){
+            const completedMessages = {};
+            previousChats.forEach((_, index) => {
+                completedMessages[index] = true;
+            });
+            setTypingMessages(completedMessages);
+            previousChatsRef.current = previousChats;
+            return;
+        }
+
+        // For new messages
         if (previousChats && previousChats.length > 0) {
             const lastIndex = previousChats.length - 1;
             const lastChat = previousChats[lastIndex];
@@ -23,12 +35,16 @@ function Chat() {
                  previousChatsRef.current.length < previousChats.length ||
                  previousChatsRef.current[lastIndex]?.content !== lastChat.content)) {
                 
-                // Start typing for this new message
-                setTypingMessages(prev => ({ ...prev, [lastIndex]: false }));
+                // Mark all previous messages as completed, only new one as typing
+                const newTypingMessages = {};
+                previousChats.forEach((_, index) => {
+                    newTypingMessages[index] = index === lastIndex ? false : true;
+                });
+                setTypingMessages(newTypingMessages);
             }
         }
         previousChatsRef.current = previousChats;
-    }, [previousChats]);
+    }, [previousChats, reply]);
 
     const handleTypingComplete = (index) => {
         setTypingMessages(prev => ({ ...prev, [index]: true }));

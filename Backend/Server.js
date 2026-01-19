@@ -7,7 +7,13 @@ import chatRoutes from './routes/chat.js';
 const app = express();
 const port = 8080;
 
-app.use(cors());
+// Configure CORS to allow requests from frontend AI FIX DO NOT UNDERSTAND THIS 
+app.use(cors({
+    origin: 'http://localhost:5173', // Vite default port
+    credentials: true,
+    methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+    allowedHeaders: ['Content-Type', 'Authorization']
+}));
 app.use(express.json());
 
 app.use('/api', chatRoutes);
@@ -21,7 +27,8 @@ const connectDB = async () => {
         await mongoose.connect(process.env.MONGODB_URI);
         console.log('Connected to MongoDB');
     } catch (err) {
-        console.log(err);
+        console.error('MongoDB connection error:', err);
+        process.exit(1);
     }
 }
 

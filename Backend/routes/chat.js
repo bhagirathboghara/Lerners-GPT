@@ -17,7 +17,7 @@ router.post('/test', async (req, res) => {
         const response = await thread.save();
         res.send(response);
     } catch (err) {
-        console.log(err);
+        console.error('Error in test route:', err);
         res.status(500).json({ error: 'Failed to save thread' });
     }
 });
@@ -28,7 +28,7 @@ router.get('/threads', async (req, res) => {
         const threads = await Thread.find({}).sort({ createdAt: -1 });
         res.json(threads);
     } catch (err) {
-        console.log(err);
+        console.error('Error fetching threads:', err);
         res.status(500).json({ error: 'Failed to get threads' });
     }
 });
@@ -47,7 +47,7 @@ router.get('/threads/:threadId', async (req, res) => {
 
         res.json(thread.messages);
     } catch (err) {
-        console.log(err);
+        console.error('Error fetching thread messages:', err);
         res.status(500).json({ error: 'Failed to get thread messages' });
     }
 
@@ -65,7 +65,7 @@ router.delete('/threads/:threadId', async (req, res) => {
         }
         res.status(200).json({ message: 'Successfully deleted' });
     } catch (err) {
-        console.log(err);
+        console.error('Error deleting thread:', err);
         res.status(500).json({ error: 'Failed to delete thread' });
     }
 
@@ -73,7 +73,7 @@ router.delete('/threads/:threadId', async (req, res) => {
 
 //the messages from frontend to backend
 router.post('/chat', async (req, res) => {
-    const { threadId, message } = req.body;
+    const { threadId, message, model } = req.body;
 
     if (!threadId || !message) {
         return res.status(400).json({ error: 'Thread ID and message are required' });
@@ -94,7 +94,7 @@ router.post('/chat', async (req, res) => {
             thread.messages.push({ role: 'user', content: message });
         }
 
-        const openAiResponse = await getOpenAiResponse(thread.messages);
+        const openAiResponse = await getOpenAiResponse(thread.messages, model);
 
         thread.messages.push({ role: 'assistant', content: openAiResponse });
 
@@ -103,7 +103,7 @@ router.post('/chat', async (req, res) => {
         await thread.save();
         res.json({ reply: openAiResponse });
     } catch (err) {
-        console.log(err);
+        console.error('Error processing chat message:', err);
         res.status(500).json({ error: 'Failed to send message' });
     }
 });

@@ -49,11 +49,44 @@ button:hover {
     margin: 0.3rem;
     font-size: 14px;
     border: solid 10px transparent;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
 }
 
 .history li:hover {
     background-color: rgba(255, 255, 255, 0.07);
     border-radius: 15px;
+}
+
+.history li.active {
+    background-color: rgba(57, 156, 255, 0.2);
+    border-radius: 15px;
+    color: #399cff;
+}
+
+.thread-title {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.delete-icon {
+    opacity: 0;
+    margin-left: 8px;
+    color: #999;
+    transition: opacity 0.2s, color 0.2s;
+    font-size: 12px;
+}
+
+.history li:hover .delete-icon {
+    opacity: 1;
+}
+
+.delete-icon:hover {
+    color: #ff4444;
 }
 
 .sign {

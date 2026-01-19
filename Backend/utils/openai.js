@@ -1,6 +1,6 @@
 import "dotenv/config";
 
-const getOpenAiResponse = async (messages) => {
+const getOpenAiResponse = async (messages, model = 'gpt-4o-mini') => {
         const options = {
             method: "POST",
             headers: {
@@ -8,7 +8,7 @@ const getOpenAiResponse = async (messages) => {
                 'Authorization': `Bearer ${process.env.OPENAI_API_KEY}`
             },
             body: JSON.stringify({
-                model: 'gpt-4o-mini',
+                model: model,
                 messages: messages
             })
         }
@@ -18,7 +18,8 @@ const getOpenAiResponse = async (messages) => {
             const data = await response.json();
             return data.choices[0].message.content;
         } catch (err) {
-            console.log(err);
+            console.error('OpenAI API error:', err);
+            throw err;
         }
 };
 
