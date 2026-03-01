@@ -2,6 +2,10 @@
 
 Chat app with OpenAI models. React + Vite frontend, Node + Express backend, MongoDB for thread storage.
 
+## What you need
+
+Node.js (v16+), MongoDB, and an OpenAI API key. Vite is included in the Frontend – no separate install.
+
 ## Setup
 
 Clone, then in **Backend** and **Frontend** run `npm install`.
