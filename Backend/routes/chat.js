@@ -79,10 +79,7 @@ router.delete('/threads/:threadId', async (req, res) => {
 
 // POST chat message - main endpoint for sending/receiving chat messages
 router.post('/chat', async (req, res) => {
-<<<<<<< HEAD
-=======
     // Extract threadId, message, and model from request body
->>>>>>> Phase 2: Full-stack enhancements with tests and UI improvements
     const { threadId, message, model } = req.body;
 
     // Validate required fields
@@ -107,10 +104,7 @@ router.post('/chat', async (req, res) => {
             thread.messages.push({ role: 'user', content: message });
         }
 
-<<<<<<< HEAD
-=======
         // Send conversation history to OpenAI and get AI response
->>>>>>> Phase 2: Full-stack enhancements with tests and UI improvements
         const openAiResponse = await getOpenAiResponse(thread.messages, model);
 
         // Add AI response to thread messages

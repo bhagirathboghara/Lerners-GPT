@@ -1,15 +1,11 @@
 // Load environment variables for API key
 import "dotenv/config";
 
-<<<<<<< HEAD
-const getOpenAiResponse = async (messages, model = 'gpt-4o-mini') => {
-=======
 // Function to get AI response from OpenAI API
 // Parameters: messages array (conversation history), model name (default: gpt-4o-mini)
 // Returns: AI-generated response text
 const getOpenAiResponse = async (messages, model = 'gpt-4o-mini') => {
-        // Configure API request with headers and body
->>>>>>> Phase 2: Full-stack enhancements with tests and UI improvements
+    // Configure API request with headers and body
     const options = {
         method: "POST",
         headers: {
@@ -17,13 +13,8 @@ const getOpenAiResponse = async (messages, model = 'gpt-4o-mini') => {
             'Authorization': `Bearer ${process.env.OPENAI_API_KEY}` // API key from .env
         },
         body: JSON.stringify({
-<<<<<<< HEAD
-            model: model,
-            messages: messages
-=======
-                model: model,        // AI model to use
-                messages: messages   // Conversation history
->>>>>>> Phase 2: Full-stack enhancements with tests and UI improvements
+            model: model,        // AI model to use
+            messages: messages   // Conversation history
         })
     }
 
