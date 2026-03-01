@@ -3,12 +3,73 @@
   font-family: Roboto, 'Open Sans', 'Helvetica Neue', sans-serif;
 }
 
+/* Responsive Base Font Size */
+html {
+  /* Base font size scales with viewport width */
+  /* Mobile: 14px, Tablet: 15px, Desktop: 16px */
+  font-size: clamp(14px, 1.5vw, 16px);
+}
+
 body {
   margin: 0;
   padding: 0;
+  /* Ensure minimum readable size */
+  font-size: 1rem; /* Uses html font-size as base */
 }
 
 .app {
     background-color: #212121;
     display: flex;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Sidebar Backdrop for Mobile */
+.sidebar-backdrop {
+    display: none;
+}
+
+/* Responsive Layout for Mobile */
+@media (max-width: 768px) {
+  .app {
+    flex-direction: row; /* Keep flex for sidebar overlay */
+  }
+  
+  .sidebar-backdrop {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.6);
+    z-index: 999;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+  }
+  
+  .sidebar-backdrop.open {
+    opacity: 1;
+    pointer-events: all;
+  }
+}
+
+/* Responsive Typography for Different Screen Sizes */
+@media (max-width: 768px) {
+  html {
+    font-size: 14px; /* Smaller base for mobile */
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+  html {
+    font-size: 15px; /* Medium base for tablet */
+  }
+}
+
+@media (min-width: 1025px) {
+  html {
+    font-size: 16px; /* Standard base for desktop */
+  }
 }

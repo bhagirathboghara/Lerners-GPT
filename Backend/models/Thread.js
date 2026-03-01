@@ -1,9 +1,10 @@
 import mongoose from 'mongoose';
 
+// Schema for individual chat messages
 const MessageSchema = new mongoose.Schema({
     role: {
         type: String,
-        enum: ['user', 'assistant'],
+        enum: ['user', 'assistant'], // Only allow 'user' or 'assistant'
         required: true
     },
     content: {
@@ -12,21 +13,22 @@ const MessageSchema = new mongoose.Schema({
     },
     timestamp: {
         type: Date,
-        default: Date.now
+        default: Date.now // Auto-set to current time
     }
 });
 
+// Schema for conversation threads (contains multiple messages)
 const ThreadSchema = new mongoose.Schema({
     threadId: {
         type: String,
         required: true,
-        unique: true
+        unique: true // Ensure no duplicate thread IDs
     },
     title: {
         type: String,
-        default: 'Untitled'
+        default: 'Untitled' // Default if no title provided
     },
-    messages: [MessageSchema],
+    messages: [MessageSchema], // Array of messages
     createdAt: {
         type: Date,
         default: Date.now
@@ -37,6 +39,7 @@ const ThreadSchema = new mongoose.Schema({
     }
 });
 
+// Create Thread model from schema
 const Thread = mongoose.model('Thread', ThreadSchema);
 
 export default Thread;

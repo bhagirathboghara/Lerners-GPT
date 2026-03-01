@@ -1,20 +1,27 @@
 import "./Sidebar.css"
 import { useContext, useEffect } from "react"
 import { MyContext } from "./MyContext"
-import { v1 as uuidv1 } from 'uuid'
+import { v1 as uuidv1 } from 'uuid' // For generating new thread IDs
 
+// Sidebar component - displays chat history and new chat button
 function Sidebar() {
 
-    const { allThreads, setAllThreads, currentThreadId, setCurrentThreadId, setPreviousChats, setNewChat, setReply, setPrompt } = useContext(MyContext);
+    // Access global state from Context
+    const { allThreads, setAllThreads, currentThreadId, setCurrentThreadId, setPreviousChats, setNewChat, setReply, setPrompt, isSidebarOpen, setIsSidebarOpen } = useContext(MyContext);
 
-    // Fetch all threads from the backend
+    // Function: Fetch all conversation threads from backend API
     const getThreads = async () => {
         try {
             const response = await fetch('http://localhost:8080/api/threads');
-            if (!response.ok) {
+            if (!response?.ok) {
                 throw new Error('Failed to fetch threads');
             }
             const data = await response.json();
+            if (!Array.isArray(data)) {
+                setAllThreads([]);
+                return;
+            }
+            // Extract only title and threadId for sidebar display
             const filterdData = data.map(thread => ({title: thread.title, threadId: thread.threadId}));
             setAllThreads(filterdData);
         } catch (error) {
@@ -23,22 +30,25 @@ function Sidebar() {
         }
     }
 
+    // Effect: Fetch threads when component mounts or currentThreadId changes
     useEffect(() => {
         getThreads();
     }, [currentThreadId]);
 
-    // Function to handle creating a new chat
+    // Function: Create new chat with fresh thread ID and reset state
     const handleNewChat = () => {
-        const newThreadId = uuidv1();
+        const newThreadId = uuidv1(); // Generate unique ID
         setCurrentThreadId(newThreadId);
-        setPreviousChats([]);
-        setNewChat(true);
-        setReply(null); 
-        setPrompt(''); 
-        getThreads();
+        setPreviousChats([]); // Clear messages
+        setNewChat(true); // Show welcome screen
+        setReply(null); // Reset AI reply
+        setPrompt(''); // Clear input box
+        // Close sidebar on mobile after creating new chat
+        setIsSidebarOpen(false);
+        getThreads(); // Refresh thread list
     }
 
-    // Function to handle clicking on a thread to load its messages
+    // Function: Load selected thread's messages from backend
     const handleThreadClick = async (threadId) => {
         try {
             const response = await fetch(`http://localhost:8080/api/threads/${threadId}`);
@@ -46,34 +56,38 @@ function Sidebar() {
                 throw new Error('Failed to fetch thread messages');
             }
             const messages = await response.json();
-            setCurrentThreadId(threadId);
-            setPreviousChats(messages);
-            setNewChat(false);
-            setReply(null);
-            setPrompt('');
+            setCurrentThreadId(threadId); // Set as active thread
+            setPreviousChats(messages); // Load all messages
+            setNewChat(false); // Hide welcome screen
+            setReply(null); // Prevent typing effect on old messages
+            setPrompt(''); // Clear input
+            // Close sidebar on mobile after selecting thread
+            setIsSidebarOpen(false);
         } catch (error) {
             console.error('Error loading thread:', error);
         }
     }
 
-    // deleting a thread
+    // Function: Delete thread from database
     const handleDeleteThread = async (e, threadId) => {
-        e.stopPropagation(); // Prevent triggering the thread click AI
+        e.stopPropagation(); // Prevent triggering thread click
         
         try {
+            // Send DELETE request to backend
             const response = await fetch(`http://localhost:8080/api/threads/${threadId}`, {
                 method: 'DELETE'
             });
             
-            if (!response.ok) {
+            if (!response?.ok) {
                 throw new Error('Failed to delete thread');
             }
             
 
             if (threadId === currentThreadId) {
+                // If deleted thread is active, start new chat
                 handleNewChat();
             } else {
-
+                // Otherwise just refresh thread list
                 getThreads();
             }
         } catch (error) {
@@ -82,7 +96,7 @@ function Sidebar() {
     }
 
     return (
-        <section className="sidebar"> 
+        <section className={`sidebar ${isSidebarOpen ? 'open' : ''}`}> 
             {/* New Chat button */}
             <button className="new-chat-button" onClick={handleNewChat}>
                 <img src= "src/assets/LOGO.svg" alt="logo" className="logo" />
@@ -116,11 +130,6 @@ function Sidebar() {
                     <li style={{ color: '#666', fontStyle: 'italic', padding: '10px' }}>No chat history</li>
                 )}
             </ul>
-
-            {/* Sign */}
-            <div className="sign">
-                <p>Sign in to your account</p>
-            </div>
 
         </section>
     )
